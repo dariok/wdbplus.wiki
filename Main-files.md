@@ -20,5 +20,5 @@ The schema with basic documentation of this faile is available under `{$approot}
 A more detailed discussion of the options and the file's processing can be found under [[wdbmeta.xml]].
 
 ## project.xqm
-This files contains several XQuery functions you can use to load [[project specific layout and functions|layout-specifics]], define information for the HTML-header etc.
+This files contains several XQuery functions you can use to load [[project specific layout and functions|project-specifics]], define information for the HTML-header etc.
 A more detailed discussion of this file is available under [[project.xqm]].
