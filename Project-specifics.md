@@ -4,7 +4,7 @@ While this app aims at making available many default scripts so that any project
 In order to achieve this without affecting other projects, this app provides several levels of customization.
 Global scripts should remain unchanged.<sup id="a1">[1](#f1)</sup>
 By default, the template loads global CSS files (namely, `main.css` and `common.css`) and the global `function.js`.
-These provide the basic layout and functionality of the app.
+These provide the basic layout and functionality of the app. An overview of what is defined globally can be found in [[the list of CSS files and classes|css-files-and-classes]] and [[the list of JS functions|js-functions]]
 
 ## Simple extension: `project.css` and `project.js`
 If your needs for adaptation are not too complex or you have some changes that you need for all files in a project, each project (i.e. a any subcollection with an own `wdbmeta.xml`) can have customized CSS and JS files.
