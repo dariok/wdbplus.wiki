@@ -12,7 +12,7 @@ The files main element in `projectMD` in the namespace `https://github.com/dario
 
 ## Main settings
 |element|max. allowed|usage|
-|--|--|
+|--|--|--|
 |projectID|1|A globally unique ID for this project. While it is not a requirement, this value should equal `/projectMD/@xml:id` unless the difference has some meaning within the current instance of the app.|
 |titleData|1|Groups together the main information about the original text(s) contained in the project.|
 |titleData/title|+|The main title for this (sub-)project.|
