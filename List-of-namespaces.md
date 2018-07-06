@@ -1,4 +1,4 @@
-# List of used namespaces 
+# List of namespaces used in the app
 
 | Prefix| Namespace URI| file|user|
 |--|--|--|--|
