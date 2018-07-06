@@ -1,5 +1,3 @@
-# Request Parameters
-
 The following [[main HTML files|main-html-files]]
 
 - `.../edoc/view.html?`
