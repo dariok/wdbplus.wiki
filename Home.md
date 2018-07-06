@@ -4,7 +4,7 @@ Some basic concepts etc. are to be documented here. Until there is a more defini
 
 If you want to know more about the structure of collections within the app and what you can change, please have a look at [[Basic Collection Structure|basic-collection-structure]].
 
-An overview of how projects can be customized and the app's configuration options, see [[global-configuration]] and [[project-specifics]].
+An overview of how projects can be customized and the app's configuration options, see [[global-configuration]] and [[project-specifics]] as well as [[wdbmeta.xml]] for project metadata.
 
 Functions you can use are listed in [[the list of JavaScript functions|js-functions]] and [[the list of XQuery functions|xq-functions]].
 
