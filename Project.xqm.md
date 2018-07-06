@@ -1,6 +1,6 @@
 ## Functions in project.xqm
 While none of these functions has to be implemented, at least `wdbPF:getHeader` should be present to display a meaningful head.
-See also [[project specific settings||project-specifics]]
+See also [[project specific layout and functions|project-specifics]].
 
 ### wdbPF:getProjectFiles($model)
 return `html:link` and `html:script` elements to be included in the `html:head`.
