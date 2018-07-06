@@ -16,14 +16,14 @@ This is part of eXist's templating system and has been used in several locations
 | `infoFileLoc` | full path to `wdbmeta.xml` or `mets.xml`|
 
 ## parameters in `wdb` namespace
-The [[`wdb` namespace|list-of-namespaces]] contains several global parameters that can be accessed from every script that imports `app.xql`:
+The [[wdb namespace|list-of-namespaces]] contains several global parameters that can be accessed from every script that imports `app.xql`:
 
 |name|contents|
 |--|--|
 |`$wdb:edocBaseDB`| same as `$config:root` – the path to where the application is installed within `/db/`.|
 |`$wdb:configFile`| the (parsed) config file (`{$wdb:edocBaseDB}/config.xml`).|
 |`wdb:data`| the path to the data collection. It is assumed that this is the top collection with a `wdbmeta.xml` file.|
-|`wdb:server`| the server's address including protocol and port – if automatic resolution does not work, set it manually in [[`config.xml`|global-configuration]].|
+|`wdb:server`| the server's address including protocol and port – if automatic resolution does not work, set it manually in [[config.xml|global-configuration]].|
 |`$wdb:edocBaseURL`| the full URL to the app's root or the current subcollection.|
 |`$wdb:role`| the [[role|server-roles]] of this instance.|
 |`$wdb:peer`| this instance's peer, if it is a workbench.|
