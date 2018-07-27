@@ -62,6 +62,7 @@ to
 
 If you cannot access the collection or any of the builtin apps, e.g. Dashboard or monex, the “portal” might be blocking Jetty’s `/`-context. Try editing `tools/jetty/webapps/portal/WEB-INF/jetty-web.xml` and change the context to something different than `/` or `/exist`, e.g. `/portal`.
 Most likely, Dashboard etc. will not be immediately accessible after the splash screen (which, on a production server, should not be a problem) but need to be accessed manually under `$server/apps/dashboard/index.html`.
+(see https://sourceforge.net/p/exist/mailman/message/35823429/)
 
 ### data collection other than `data`
 No problems are expected here as the scripts should be able to figure out the correct paths. As with all the other cases, please report any issues you may find.
