@@ -21,3 +21,4 @@ Not really implemented yet but planned for version 2.0.
 
 ### server
 A complete URL to be used if the automatic resolution in `app.xql` does not work. This needs to point to the collection containg `config.xml` – a setting here overwrites the automatic processing and will be globally available as `$wdb:edocBaseURL`.
+While all standard scripts should be able to figure this out correctly, certain setups may cause problems while scripts invoked via RESTXQ will not be able to use automatic resolution. In both these cases, you must set this configuration option to the correct value.
