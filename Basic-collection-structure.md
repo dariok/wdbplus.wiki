@@ -64,5 +64,15 @@ If you cannot access the collection or any of the builtin apps, e.g. Dashboard o
 Most likely, Dashboard etc. will not be immediately accessible after the splash screen (which, on a production server, should not be a problem) but need to be accessed manually under `$server/apps/dashboard/index.html`.
 (see https://sourceforge.net/p/exist/mailman/message/35823429/)
 
+Another way of doing this – and maybe a better one if this is available to you – is to use a reverse proxy to point to `exist/apps/edoc`. Depending on your setup, you may lose access to eXide or monex. To solve this, add the following to your `controller.xql` before any redirect that checks for `html`:
+
+    <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
+        <forward url="/apps/eXide/" absolute="yes">
+	        <set-header name="Cache-Control" value="max-age=3600, must-revalidate"/>
+        </forward>
+    </dispatch>
+
+and alike for monex.
+
 ### data collection other than `data`
 No problems are expected here as the scripts should be able to figure out the correct paths. As with all the other cases, please report any issues you may find.
