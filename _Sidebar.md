@@ -17,3 +17,4 @@
   * [[List-of-namespaces]]
   * [[Request-parameters]]
   * [[REST-endpoints]]
+  * [[XQ-functions]]
