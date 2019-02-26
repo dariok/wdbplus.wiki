@@ -8,19 +8,19 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |**collection**|GET|XML|-|get a list of all projects (as defined by a collection with a `wdbmeta.xml`) and their subprojects|
 |**collection/${id}**|GET|XML|wdbmeta:projectMD|returns the project’s meta data file ; a project is identified by `wdbmeta:projectMD/@xml:id`|
 |**collection/${id}.zip**|GET|ZIP|-|put all contents of the project into a zip file|
-|**collection/${id}/files**|GET|XML, JSON|-|get a list of all files in the project, with an ID if any is given (for TEI files this is `/tei:TEI/@xml:id` for all other files it the ID given in wdbmeta.xml (file section; for TEI files, these should be identical)|
+|**collection/${id}/resources**|GET|XML, JSON|-|get a list of all resources in the project, with an ID if any is given (for TEI files this is `/tei:TEI/@xml:id` for all other files it the ID given in wdbmeta.xml (file section; for TEI files, these should be identical)|
 |**collection/${id}/nav.xml**|GET|XML|wdbmeta:struct|return the navigation for the given project. All children structs are returned and for all other projects, their hierarchy|
 |**collection/${id}/nav.html**|GET|HTML|html:ul|the result of the former transformed by either a project specific or a generic XSLT|
 
 # rest-files.xql
 |Endpoint|Method|Data Type|Data schema|action|
 |--|--|--|--|--|
-|**file/${id}**|GET|-|-|return the file identified by `$id` in whatever datatype it is present in the DB. A file’s ID is listed in `wdbmeta.xml` (or for TEI files, in `/tei:TEI/@xml:id`)|
-|**file/${id}/views**|GET|XML, JSON|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
-|**file/${id}/${fragment}**|GET|-|-|return whatever is identified by $fragment in $id (as above). In most cases, this will be an element with an `@xml:id` in an XML file (but it can be anything that is by a schema defined as an ID)|
-|**file/${id}.${view}**|GET|-|-|return the result of applying the process identified by $view to the file identified by $id|
-|**file/iiif/${id}.json**|GET|JSON|IIIF manifest|return a IIIF manifest for this file|
-|**file/iiif/${id}/${image}.json**|GET|JSON|IIIF image descriptor|return a IIIF image descriptor for the image identified by $image in the file identified by $id|
+|**resource/${id}**|GET|-|-|return the file identified by `$id` in whatever datatype it is present in the DB. A file’s ID is listed in `wdbmeta.xml` (or for TEI files, in `/tei:TEI/@xml:id`)|
+|**resource/${id}/views**|GET|XML, JSON|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
+|**resource/${id}/${fragment}**|GET|-|-|return whatever is identified by $fragment in $id (as above). In most cases, this will be an element with an `@xml:id` in an XML file (but it can be anything that is by a schema defined as an ID)|
+|**resource/${id}.${view}**|GET|-|-|return the result of applying the process identified by $view to the file identified by $id|
+|**resource/iiif/${id}.json**|GET|JSON|IIIF manifest|return a IIIF manifest for this file if it is an edition file|
+|**resource/iiif/${id}/${image}.json**|GET|JSON|IIIF image descriptor|return a IIIF image descriptor for the image identified by $image in the edition file identified by $id|
 
 # rest-anno.xql
 |Endpoint|Method|Data Type|Data schema|action|
