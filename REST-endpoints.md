@@ -8,9 +8,10 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |**collection**|GET|XML, JSON|-|get a list of all projects (as defined by a collection with a `wdbmeta.xml`) and their subprojects – the IDs are those available for calls to `collection/${id}`. The data type is XML by default and subject to content negotiation|
 |**collection.xml**|GET|XML|-| ––"–– |
 |**collection.json**|GET|JSON|-| ––"–– |
-|**collection/${id}**|GET|XML|wdbmeta:projectMD|returns the project’s meta data file ; a project is identified by `wdbmeta:projectMD/@xml:id`|
-|**collection/${id}.zip**|GET|ZIP|-|put all contents of the project into a zip file|
-|**collection/${id}/resources**|GET|XML, JSON|-|get a list of all resources in the project, with an ID if any is given (for TEI files this is `/tei:TEI/@xml:id` for all other files it the ID given in wdbmeta.xml (file section; for TEI files, these should be identical)|
+|**collection/${id}/wdbmeta.xml**|GET|XML|wdbmeta:projectMD|returns the project’s meta data file ; a project is identified by `wdbmeta:projectMD/@xml:id`|
+|**collection/${id}**|GET|XML, JSON|list|use content negotiation to get the result of the next 2|
+|**collection/${id}/resources.xml**|GET|XML|list|get a list of all collections and resources with an ID in the project identified by `$id`|
+|**collection/${id}/resources.json**|GET|JSON|list|get a list of all collections and resources with an ID in the project identified by `$id`|
 |**collection/${id}/nav.xml**|GET|XML|wdbmeta:struct|return the navigation for the given project. All children structs are returned and for all other projects, their hierarchy|
 |**collection/${id}/nav.html**|GET|HTML|html:ul|the result of the former transformed by either a project specific or a generic XSLT|
 
