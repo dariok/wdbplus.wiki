@@ -5,7 +5,9 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 # rest-coll.xql
 |Endpoint|Method|Data Type|Data schema|action|
 |--|--|--|--|--|
-|**collection**|GET|XML|-|get a list of all projects (as defined by a collection with a `wdbmeta.xml`) and their subprojects – the IDs are those available for calls to `collection/${id}`|
+|**collection**|GET|XML, JSON|-|get a list of all projects (as defined by a collection with a `wdbmeta.xml`) and their subprojects – the IDs are those available for calls to `collection/${id}`. The data type is XML by default and subject to content negotiation|
+|**collection.xml**|GET|XML|-| ––"–– |
+|**collection.json**|GET|JSON|-| ––"–– |
 |**collection/${id}**|GET|XML|wdbmeta:projectMD|returns the project’s meta data file ; a project is identified by `wdbmeta:projectMD/@xml:id`|
 |**collection/${id}.zip**|GET|ZIP|-|put all contents of the project into a zip file|
 |**collection/${id}/resources**|GET|XML, JSON|-|get a list of all resources in the project, with an ID if any is given (for TEI files this is `/tei:TEI/@xml:id` for all other files it the ID given in wdbmeta.xml (file section; for TEI files, these should be identical)|
