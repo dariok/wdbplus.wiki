@@ -8,9 +8,9 @@ See [[project specifics|project-specifics]] for information about how to use the
 
 ## wdbmeta.xml
 This is the central information file for your project.
-It was developed from the METS standard and is (planned to) be transformable into a standard `mets.xml`.
-However, the focus way on easy editing, high flexibility and the possibility to automatically enter new files.
-The schema with basic documentation of this faile is available under `{$approot}/includes/wdbmeta`.
+It was developed from the METS standard and is (planned to be) transformable into a standard `mets.xml`.
+However, the focus was on easy editing, high flexibility and the possibility to automatically enter new files.
+The schema with basic documentation of this file is available under `{$approot}/includes/wdbmeta`.
 A more detailed discussion of the options and the file's processing can be found under [[wdbmeta.xml]].
 
 ## project.xqm
