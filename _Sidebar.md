@@ -2,7 +2,7 @@
   * [[Global configuration options|Global-Configuration]]
 * Basic Usage
   * [[Basic collection structure|Basic-collection-structure]]
-  * [[Naming,-finding,-and-identifying-projects-and-files]]
+  * [[Identifying projects and files]]
   * [[Main files|Main-files]]
   * [[Main HTML files|Main-HTML-files]]
   * [[wdbmeta.xml]]
