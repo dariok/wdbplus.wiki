@@ -25,6 +25,12 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |**resource/iiif/${id}.json**|GET|JSON|IIIF manifest|return a IIIF manifest for this file if it is an edition file|
 |**resource/iiif/${id}/${image}.json**|GET|JSON|IIIF image descriptor|return a IIIF image descriptor for the image identified by $image in the edition file identified by $id|
 
+# rest-search.xql
+|Endpoint|Method|Data Type|Data schema|action|
+|--|--|--|--|--|
+|**search/collection/{$id}**|GET|XML|results/result|full text search of the collection with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`.|
+|**search/file/{$id}**|GET|XML|results/result|full text search in the resource with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`.|
+
 # rest-anno.xql
 |Endpoint|Method|Data Type|Data schema|action|
 |--|--|--|--|--|
