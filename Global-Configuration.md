@@ -1,7 +1,7 @@
 # Global Configuration
 
 All global configuration options, i.e. those that affect how the app works, are set in `$approot/config.xml`.
-If you use the [[default setup|basic-collection-structure#default-structure]], `$approot` is `/db/apps/edoc`.
+If you use the [[default setup|basic-collection-structure#default-structure]], `$approot := /db/apps/edoc`.
 
 ## Settings in `config.xml`
 ### meta
@@ -20,5 +20,7 @@ See the documentation of the [[server roles|server-roles]] for more detail.
 Not really implemented yet but planned for version 2.0.
 
 ### server
-A complete URL to be used if the automatic resolution in `app.xql` does not work. This needs to point to the collection containg `config.xml` – a setting here overwrites the automatic processing and will be globally available as `$wdb:edocBaseURL`.
-While all standard scripts should be able to figure this out correctly, certain setups may cause problems while scripts invoked via RESTXQ will not be able to use automatic resolution. In both these cases, you must set this configuration option to the correct value.
+A full URL, reachable from the outside, to be used if the automatic resolution in `app.xql` does not work or needs to be overwritten. This needs to point to the collection containg `config.xml` (thus, the standard setting would be `http://yourexist.tld/exist/apps/edoc/`)– a setting here overwrites the automatic processing and will be globally available as `$wdb:edocBaseURL`, the server's name (or IP) as `$wdb:server`.
+While all standard scripts should be able to figure this out correctly, certain setups may cause problems.
+
+Scripts invoked via RESTXQ will not be able to use automatic resolution – if you need the base URL from within a RESTXQ endpoint (e.g. for the IIIF image descriptor), you MUST set this option.
