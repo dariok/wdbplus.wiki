@@ -24,3 +24,6 @@ A full URL, reachable from the outside, to be used if the automatic resolution i
 While all standard scripts should be able to figure this out correctly, certain setups may cause problems.
 
 Scripts invoked via RESTXQ will not be able to use automatic resolution – if you need the base URL from within a RESTXQ endpoint (e.g. for the IIIF image descriptor), you MUST set this option.
+
+### rest
+A full URL which is the base for REST calls. This will be used by JavaScript functions, e.g. to load navigation or to insert/retrieve annotations. This must be set if the rest endpoint is not available under the usual location (i.e. `http://yourexist.tld/exist/restxq/` for the standard setup). This might be the case if you hid parts of the standard path by eXist's configuration or reverse proxying.
