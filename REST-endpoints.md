@@ -28,8 +28,10 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 # rest-search.xql
 |Endpoint|Method|Data Type|Data schema|action|
 |--|--|--|--|--|
-|**search/collection/{$id}**|GET|XML|results/result|full text search of the collection with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`.|
-|**search/file/{$id}**|GET|XML|results/result|full text search in the resource with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`.|
+|**search/collection/{$id}.xml**|GET|XML|results/result|full text search of the collection with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`.|
+|**search/collection/{$id}.html**|GET|HTML|ul|full text search of the collection with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`. Results are produced by a (probably project specific) search.xsl |
+|**search/file/{$id}.xml**|GET|XML|results/result|full text search in the resource with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`.|
+|**search/file/{$id}.html**|GET|HTML|ul|full text search of the resource with the given ID. The search string is to be sent URL encoded in parameter `q`; an offset can be given in parameter `start`; additional parameters can be passed as a simple map in `p`. Results are produced by a (probably project specific) search.xsl |
 
 # rest-anno.xql
 |Endpoint|Method|Data Type|Data schema|action|
