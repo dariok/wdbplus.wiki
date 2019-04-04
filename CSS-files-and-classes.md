@@ -12,7 +12,7 @@ All these files define global CSS rules. While it is possible to change them dir
 |[[resources/css/start.css\|css-files-and-classes#startcss]]| additional layout for `start.html` – includes `common.css`|
 
 ## overview of classes
-### common.css
+### wdb.css
 |class / rule / id|intended for|
 |--|--|
 |a.upRef|link back to top|
