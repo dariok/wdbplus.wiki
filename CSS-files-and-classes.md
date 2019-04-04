@@ -4,7 +4,7 @@ All these files define global CSS rules. While it is possible to change them dir
 
 |file|rules|
 |--|--|
-|[[resources/css/common.css\|css-files-and-classes#commoncss]]| basic layout of any main page|
+|[[resources/css/wdb.css\|css-files-and-classes#commoncss]]| basic layout of any main page|
 |[[resources/css/footnotes.css\|css-files-and-classes#footnotescss]]| additional layout for footnotes|
 |resources/css/function.css| additional layout for function pages (e.g. search)|
 |resources/css/index.css| additional layout for `index.html` and other wide pages – includes `common.css`|
