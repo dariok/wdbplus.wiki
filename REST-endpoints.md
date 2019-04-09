@@ -19,8 +19,10 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |Endpoint|Method|Data Type|Data schema|action|
 |--|--|--|--|--|
 |**resource/${id}**|GET|-|-|return the file identified by `$id` in whatever datatype it is present in the DB. A file’s ID is listed in `wdbmeta.xml` (or for TEI files, in `/tei:TEI/@xml:id`)|
+|**resource/${id}/f/${fragment}**|GET|-|-|return whatever is identified by $fragment in $id (as above). In most cases, this will be an element with an `@xml:id` in an XML file (but it can be anything that is by a schema defined as an ID)|
 |**resource/${id}/views**|GET|XML, JSON|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
-|**resource/${id}/${fragment}**|GET|-|-|return whatever is identified by $fragment in $id (as above). In most cases, this will be an element with an `@xml:id` in an XML file (but it can be anything that is by a schema defined as an ID)|
+|**resource/${id}/view.xml**|GET|XML|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
+|**resource/${id}/view.json**|GET|JSON|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
 |**resource/${id}.${view}**|GET|-|-|return the result of applying the process identified by $view to the file identified by $id|
 |**resource/iiif/${id}.json**|GET|JSON|IIIF manifest|return a IIIF manifest for this file if it is an edition file|
 |**resource/iiif/${id}/${image}.json**|GET|JSON|IIIF image descriptor|return a IIIF image descriptor for the image identified by $image in the edition file identified by $id|
