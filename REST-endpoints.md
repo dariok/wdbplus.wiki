@@ -23,7 +23,7 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |**resource/${id}/views**|GET|XML, JSON|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
 |**resource/${id}/view.xml**|GET|XML|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
 |**resource/${id}/view.json**|GET|JSON|(list)|-|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
-|**resource/${id}.${view}**|GET|-|-|return the result of applying the process identified by $view to the file identified by $id|
+|**resource/view/${id}.${type}**|GET|-|-|return the result of applying the process identified by $type (e.g. html) to the file identified by $id; may optionally take `?view=` if there are distinctions to be passed to the XSLT|
 |**resource/iiif/${id}.json**|GET|JSON|IIIF manifest|return a IIIF manifest for this file if it is an edition file|
 |**resource/iiif/${id}/${image}.json**|GET|JSON|IIIF image descriptor|return a IIIF image descriptor for the image identified by $image in the edition file identified by $id|
 
