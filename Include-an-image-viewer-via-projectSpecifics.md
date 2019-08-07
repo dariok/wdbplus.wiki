@@ -24,8 +24,10 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
         viewer.addHandler('open', function() { $.holdReady(false); });
 
 1. In this example, we create the HTML file with only one line:
-    `<script src="data/scripts/osdviewer.js" name="osdViewer"/>`
-  Adjust the path in `@src` to point to where you stored the JS in the step before.
+
+        <script src="data/scripts/osdviewer.js"></script>
+    
+    Adjust the path in `@src` to point to where you stored the JS in the step before.
 1. In a project’s `project.xqm` (or the global `project.xqm` for those projects without their own), load the main OpenSeadragon JS. Change `wdbPF:getProjectFiles` so it looks similar to this (of course you should keep `link` or `script` elements you already added):
 
         declare function wdbPF:getProjectFiles ( $model as map(*) ) as node()* {
