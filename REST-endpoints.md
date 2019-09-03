@@ -12,6 +12,9 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |**collection/${id}**|GET|XML, JSON|list|use content negotiation to get the result of the next 2|
 |**collection/${id}/resources.xml**|GET|XML|list|get a list of all collections and resources with an ID in the project identified by `$id`|
 |**collection/${id}/resources.json**|GET|JSON|list|get a list of all collections and resources with an ID in the project identified by `$id`|
+|**collection/${id}/collections.xml**|GET|XML|list|get a list of all subcollections recursively in the project identified by `$id`|
+|**collection/${id}/collections.json**|GET|JSON|list|get a list of all subcollections recursively in the project identified by `$id`|
+
 |**collection/${id}/nav.xml**|GET|XML|wdbmeta:struct|return the navigation for the given project. All children structs are returned and for all other projects, their hierarchy|
 |**collection/${id}/nav.html**|GET|HTML|html:ul|the result of the former transformed by either a project specific or a generic XSLT|
 
