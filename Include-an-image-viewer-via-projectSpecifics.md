@@ -40,8 +40,10 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
 
 1. In your  `project.js` overwrite `displayImage()` so that it sends the sequence number of the page to be displayed to OpenSeadragon, e.g.
 
-        function displayImage(href) {
-          viewer.goToPage(href.substr(98, 1) - 1);
+        function displayImage(element) {
+            let pbs = $('body').find('.pagebreak a');
+            let pos = pbs.index(element);
+            viewer.goToPage(pos);
         }
 
 1. `osdviewer.js` created above makes use of the IIIF image descriptor endpoint of wdb+. For it to work, your TEI files need to have basic information about the images in a `facsimile` element, e.g.:
