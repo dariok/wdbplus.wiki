@@ -20,3 +20,6 @@ top level element of the XML file, e. g. `doc('wdbmeta.xml')//file/@xml:id = d
 Resources is by their ID, be that for any retrieval via [[REST|REST-endpoints]] or for display via `view.html`. Hence, a
 file’s ID MUST be globally unique. Again, this is not enforced but an error will be generated if more than one resource
 is found with any given ID.
+When using the upload endpoints (e.g. through an admin form or a python script), IDs are managed by the framework and
+checks are performed to ensure IDs are unique. Also, IDs are generated for non-XML files; trying to upload a TEI file
+without and @xml:id will result in an error.
