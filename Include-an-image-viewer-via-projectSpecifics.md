@@ -7,7 +7,6 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
         var viewer = OpenSeadragon({
             preserveViewport: true,
             visibilityRatio: 1,
-            minZoomLevel: 1,
             defaultZoomLevel: 1,
             id: "fac",
             sequenceMode: true,
