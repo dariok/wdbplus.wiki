@@ -1,30 +1,52 @@
 As an example how to use projectSpecifics and as a how-to for embedding a viewer, we will have a look at how to include the OpenSeaDragon viewer in your project or instance.
 
 1. Images are usually displayed to the right. So we need to include the viewer in the right part of `view.html`, which is the element `aside` (on the basic page layout cf. [[main-html-files]]). To include the necessary files, we will create a footer here. A globally defined footer will live in `edoc/resource/rightFooter.html` while a project specific footer will be located in `edoc/data/yourProject/resource/projectRightFooter.html` or defined by a function `wdbPF:getProjectRightFooter`.
-1. Create a JS file `osdviewer.js` for all functions necessary for the viewer in `edoc/resource` or ``edoc/data/yourProject/resource`:
+1. Create a JS file `osdviewer.js` for all functions necessary for the viewer in `edoc/resource` or `edoc/data/yourProject/resource`:
 
-        $.holdReady(true);
-        var viewer = OpenSeadragon({
-            preserveViewport: true,
-            visibilityRatio: 1,
-            defaultZoomLevel: 1,
-            id: "fac",
-            sequenceMode: true,
-            tileSources: []
-        });
+        if (window.innerWidth > 768) {
+            $.holdReady(true);
+            console.log('holding');
+            
+            let tiles = [];
+            getTiles ( tiles );
+            
+            var viewer = OpenSeadragon({
+                preserveViewport: true,
+                visibilityRatio: 1,
+                defaultZoomLevel: 0,
+                id: "fac",
+                sequenceMode: true,
+                tileSources: [],
+                prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon@2.4/build/openseadragon/images/"
+              });
+            
+            var osdPageHandler = function(source, page, data){
+                $('#pag' + (source.page + 1))[0].scrollIntoView();
+            }
+            viewer.addHandler('page', osdPageHandler);
+            viewer.addOnceHandler('open', function() { 
+                console.log('ready');
+                $.holdReady(false);
+            });
+            
+            viewer.open(tiles);
+        }
         
-        id = $("meta[name='id']").attr("content");
-        rest = $("meta[name='rest']").attr("content");
-        $.get(rest + "resource/iiif/" + id + "/images", function(data){viewer.open(data);});
-          
-        viewer.addHandler('page', function(source, page, data){
-          $('#pag' + (source.page + 1))[0].scrollIntoView();
-        });
-        viewer.addHandler('open', function() { $.holdReady(false); });
+        function getTiles ( tiles ) {
+          $('.pagebreak a').each(function(){
+                let img = {
+                    type: 'image',
+                    url: $(this).attr('href')
+                };
+                tiles.push(img);
+            });
+        }
+1. You will most likely have to adjust `osdPageHandler` to reflect you needs. You can either do that in the JS directly (if you have a global standard for naming your page break links) or add a more suitable handler in a separate script block after locading the script in Nr. 4 (that might be the best choice for one project that differs from you usual standards).
+1. In this example, we create the HTML file:
 
-1. In this example, we create the HTML file with only one line:
-
-        <script src="data/scripts/osdviewer.js"></script>
+        <div>
+            <script src="data/scripts/osdviewer.js"></script>
+        </div>
     
     Adjust the path in `@src` to point to where you stored the JS in the step before.
 1. In a project’s `project.xqm` (or the global `project.xqm` for those projects without their own), load the main OpenSeadragon JS. Change `wdbPF:getProjectFiles` so it looks similar to this (of course you should keep `link` or `script` elements you already added):
