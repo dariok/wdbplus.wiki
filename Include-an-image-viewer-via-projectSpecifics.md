@@ -22,7 +22,7 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
             
             var osdPageHandler = function(source, page, data){
                 $('#pag' + (source.page + 1))[0].scrollIntoView();
-            }
+            };
             viewer.addHandler('page', osdPageHandler);
             viewer.addOnceHandler('open', function() { 
                 console.log('ready');
