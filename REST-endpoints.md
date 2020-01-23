@@ -10,6 +10,7 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |**collection.json**|GET|JSON|-| ––"–– |
 |**collection/${id}/wdbmeta.xml**|GET|XML|wdbmeta:projectMD|returns the project’s meta data file ; a project is identified by `wdbmeta:projectMD/@xml:id`|
 |**collection/${id}**|GET|XML, JSON|list|use content negotiation to get the result of the next 2|
+|**collection/${id}**|POST|(amy file)|(none)|create a resource in the collection|
 |**collection/${id}/resources.xml**|GET|XML|list|get a list of all collections and resources with an ID in the project identified by `$id`|
 |**collection/${id}/resources.json**|GET|JSON|list|get a list of all collections and resources with an ID in the project identified by `$id`|
 |**collection/${id}/collections.xml**|GET|XML|list|get a list of all subcollections recursively in the project identified by `$id`|
@@ -21,6 +22,7 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 |Endpoint|Method|Data Type|Data schema|action|
 |---|---|---|---|---|
 |**resource/${id}**|GET|-|-|return the file identified by `$id` in whatever datatype it is present in the DB. A file’s ID is listed in `wdbmeta.xml` (or for TEI files, in `/tei:TEI/@xml:id`)|
+|**resource/${id}**|PUT|-|-|update the file identified by `$id` and its entries in `wdbmeta.xml`|
 |**resource/${id}/f/${fragment}**|GET|-|-|return whatever is identified by $fragment in $id (as above). In most cases, this will be an element with an `@xml:id` in an XML file (but it can be anything that is by a schema defined as an ID)|
 |**resource/${id}/views**|GET|XML, JSON|(list)|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
 |**resource/${id}/view.xml**|GET|XML|(list)|return a list of views that are available for this file (e.g., „HTML“) – this is given by the processes defined in `wdbmeta.xml`|
