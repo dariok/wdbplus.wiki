@@ -5,16 +5,14 @@ The base URL for these endpoints is `{$server}/restxq/edoc/`.
 # rest-coll.xql
 |Endpoint|Method|Data Type|Data schema|action|
 |---|---|---|---|---|
-|**collection**|GET|XML, JSON|-|get a list of all projects (as defined by a collection with a `wdbmeta.xml`) and their subprojects – the IDs are those available for calls to `collection/${id}`. The data type is XML by default and subject to content negotiation|
+|**collection**|GET|XML, JSON|-|get a list of all projects (as defined by a collection with a `wdbmeta.xml`) and their subprojects – the IDs are those available for calls to `collection/${id}`.|
 |**collection.xml**|GET|XML|-| ––"–– |
 |**collection.json**|GET|JSON|-| ––"–– |
 |**collection/${id}/wdbmeta.xml**|GET|XML|wdbmeta:projectMD|returns the project’s meta data file ; a project is identified by `wdbmeta:projectMD/@xml:id`|
-|**collection/${id}**|GET|XML, JSON|list|use content negotiation to get the result of the next 2|
-|**collection/${id}**|POST|(amy file)|(none)|create a resource in the collection|
-|**collection/${id}/resources.xml**|GET|XML|list|get a list of all collections and resources with an ID in the project identified by `$id`|
-|**collection/${id}/resources.json**|GET|JSON|list|get a list of all collections and resources with an ID in the project identified by `$id`|
-|**collection/${id}/collections.xml**|GET|XML|list|get a list of all subcollections recursively in the project identified by `$id`|
-|**collection/${id}/collections.json**|GET|JSON|list|get a list of all subcollections recursively in the project identified by `$id`|
+|**collection/${id}**|GET|XML, JSON|list|get contents of the project identified by `$id`. “Contents” means those collections and resources that are listed in `wdbmeta.xml` with an ID (`meta:file` for resources, `ptr` for subcollections).|
+|**collection/${id}.xml**|GET|XML|list|--"--|
+|**collection/${id}.json**|GET|JSON|list|--"--|
+|**collection/${id}**|POST|(any file)|(none)|create a resource in the collection|
 |**collection/${id}/nav.xml**|GET|XML|wdbmeta:struct|return the navigation for the given project. All children structs are returned and for all other projects, their hierarchy|
 |**collection/${id}/nav.html**|GET|HTML|html:ul|the result of the former transformed by either a project specific or a generic XSLT|
 
