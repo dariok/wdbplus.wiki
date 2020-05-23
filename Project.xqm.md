@@ -26,3 +26,6 @@ return an `xs:anyURI` pointing to the XSLT that should be used to transform the 
 ### wdbPF:getProjectFooter
 
 ### wdbPF:getProjectRightFooter
+
+### wdbPF:getSearchXSL()
+return an `xs:anyURI` pointing to the XSLT that should be used to transform a search result or entity list.
