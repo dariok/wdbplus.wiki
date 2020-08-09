@@ -32,35 +32,27 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
             };
             viewer.addHandler('page', osdPageHandler);
             
-            viewer.addOnceHandler('open', function(event) {
-              $.holdReady(false);
-              console.log('ready');
-            });
-            viewer.addHandler('open-failed', function ( eventData ) {
-              console.error("opening image failed");
-              console.error(eventData);
-              console.log("ready");
-              $.holdReady(false);
+            viewer.addHandler('open-failed', function ( eventData, elema, elemb ) {
+              console.warn("opening image failed", eventData);
             });
             viewer.addHandler('tile-load-failed', function ( eventData ) {
-              console.error("loading image failed");
-              console.error(eventData);
-              console.log("ready");
-              $.holdReady(false);
+              console.warn("loading image failed", eventData);
             });
             
             viewer.open(tiles);
+            console.log("ready");
+            $.holdReady(false);
           }
         }
         
         function getTiles ( tiles ) {
           $('.pagebreak a').each(function(){
-                let img = {
-                    type: 'image',
-                    url: $(this).attr('href')
-                };
-                tiles.push(img);
-            });
+            let img = {
+              type: 'image',
+              url: $(this).attr('href')
+            };
+            tiles.push(img);
+          });
         }
 1. You will most likely have to adjust `osdPageHandler` to reflect you needs. You can either do that in the JS directly (if you have a global standard for naming your page break links) or add a more suitable handler in a separate script block after locading the script in Nr. 4 (that might be the best choice for one project that differs from you usual standards).
 1. In this example, we create the HTML file:
