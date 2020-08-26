@@ -47,11 +47,13 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
         
         function getTiles ( tiles ) {
           $('.pagebreak a').each(function(){
-            let img = {
-              type: 'image',
-              url: $(this).attr('href')
-            };
-            tiles.push(img);
+            if ( $(this).attr("href").length > 0) {
+              let img = {
+                type: 'image',
+                url: $(this).attr("href")
+              };
+              tiles.push(img);
+            }
           });
         }
 1. You will most likely have to adjust `osdPageHandler` to reflect you needs. You can either do that in the JS directly (if you have a global standard for naming your page break links) or add a more suitable handler in a separate script block after locading the script in Nr. 4 (that might be the best choice for one project that differs from you usual standards).
@@ -75,9 +77,11 @@ As an example how to use projectSpecifics and as a how-to for embedding a viewer
 1. In your  `project.js` overwrite `displayImage()` so that it sends the sequence number of the page to be displayed to OpenSeadragon, e.g.
 
         function displayImage(element) {
+          if (viewer != null) {
             let pbs = $('body').find('.pagebreak a');
             let pos = pbs.index(element);
             viewer.goToPage(pos);
+          }
         }
 
 1. `osdviewer.js` created above makes use of the IIIF image descriptor endpoint of wdb+. For it to work, your TEI files need to have basic information about the images in a `facsimile` element, e.g.:
