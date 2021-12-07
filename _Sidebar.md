@@ -7,6 +7,7 @@
   * [[Main HTML files|Main-HTML-files]]
   * [[wdbmeta.xml]]
 * project Specifics
+  * [[Instance-specific settings and functions|Instance-specifics]]
   * [[Project-specific settings and functions|Project-specifics]]
   * [[Project.xqm]]
   * [[Writing scripts to display XML files|Writing-scripts-to-display-XML-files]]
