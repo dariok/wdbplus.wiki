@@ -1,5 +1,7 @@
 (This information is correct for version 2.0 – 22Q1)
 
+## How to customize
+
 By default, `start.html` is contructed as follows:
 
 - the header uses the application title as specified in `wdbmeta.xml`
@@ -25,3 +27,12 @@ If you really want to adjust `start.html` on a by-project basis, all three appro
 Similar to the mechanism in [[Project-specifics]], after the generic and global `start.css` and `function.js` are
   loaded, `projectStart.css` and `projectStart.js` are being searched for in `{$pathToEd}/resources/`. You can create
   one or both and overwrite any settings/functions you like to style `starthtml` to your needs.
+  
+## A word on images
+
+Images are loaded from the URLs given in `//meta:coverImages/meta:image/@href`. It is possible to have multiple images
+  in here. The CSS is prepared in such a way that all images `.slideImage` will be centered within `.slideContainer`.
+  However, there is no further styling (esp. no animation) as these will differ between projects and e.g. the number of
+  images included. To facilitate e.g. a simple slider, though, the images are `position: absolute` within the container.
+  A `max-height: 40vh` and `max-width: 40%` should take care of most needs for animations etc. but you can of course
+  use any setting you may need in a global `start.css` or `projectStart.css`.
