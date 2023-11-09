@@ -26,7 +26,7 @@ If you really want to adjust `start.html` on a by-project basis, all three appro
 
 Similar to the mechanism in [[Project-specifics]], after the generic and global `start.css` and `function.js` are
   loaded, `projectStart.css` and `projectStart.js` are being searched for in `{$pathToEd}/resources/`. You can create
-  one or both and overwrite any settings/functions you like to style `starthtml` to your needs.
+  one or both and overwrite any settings/functions you like to style `start.html` to your needs.
   
 ## A word on images
 
