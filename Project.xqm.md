@@ -10,7 +10,7 @@ See also [[project specific layout and functions|project-specifics]].
 return `html:link` and `html:script` elements to be included in the `html:head`.
 
 ### wdbPF:getHeader($model)
-return the content for `html:header`: e.g. 0-1 `html:h1`, 0-1 `html:h2` and 0+ `html:span[@class="dispOpts"]` for links used all over the project. When present, this will override the generic header; it takes precedence over the more specific header functions (see below).
+return the content for `html:header`: e.g. 0-1 `html:h1`, 0-1 `html:h2` and 0+ `html:span[@class="dispOpts"]` for links used all over the project. When present, this will override the generic header; it takes precedence over the more specific header functions (see below). Using project-specific html-fragments is more efficient. For information on how to do that, refer to the [[Project-specifics]]. 
 
 ### wdbPF:getHeaderLeft($model), wdbPF:getHeaderCentre($model), wdbPF:getHeaderRight($model)
 return the content for 1–3 `html:div` within `html:header` (with classes `headerSide` for left and right and `headerCentre` for the middle piece, respectively). These can be used independently of each other – generic values will be used if one is not set – but they are superseded by `wdbPF:getHeadre($model)` (see above).
