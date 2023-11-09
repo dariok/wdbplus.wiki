@@ -21,7 +21,7 @@ Headers can be adapted via html-fragments. On the project-level, the html-files 
 1. `headerLeft.html` for the left part of the header
 2. `hederCentre.html` for the central element of the header! Please check the spelling of your function - the British form of writing is imperative.
 3. `headerRight.html` for the right part of the header.
-If you prefer to have every element in one file, you can create a file named `header.html`.
+If you prefer to have every element in one file, you can create a file named `header.html`in the same location.
 
 ## Adapting function pages
 Pages using the `function.html` template (such as `start.html`, `search.html` or `query.html`) will load a `projectFunction.css` and/or `projectFunction.js` file in the project’s `resources` collection if available. This can be used for anything that is common to all variants of function pages.
