@@ -12,7 +12,7 @@ It is possible to overwrite the default behaviour in several ways:
 - By default, the contents on the right are created from `wdbmeta.xml` by a generic XSLT,
   `{$edocBaseDB}/resources/start.xsl`. This can be overridden or extended (via `xsl:import`) by an instance specific
   global XSLT, `{$wdb:data}/resources/start.xsl`.
-- Use HTML templates in the project's `resources` folder (see [[Project-specifics]] for details) named
+- Create HTML templates in the project's `resources` folder (see [[Project-specifics]] for details) named
   `startHeader.html`, `startLeft.html`, and/or `startRight.html` respectively; if used, each file should contain the
   contents to be displayed in a single `html:div`.
 - Use [[Project-specifics]] by implementing `wdbPF:getStartHeader()`, `wdbPF:getStartLeft()`, and/or `wdbPF:getStart()`. Instead of using these functions you can also create html-files in `{$wdb:data}/resources/`: `startHeader.html` for the header and `startLeft.html`and `startRight.html`. The HTML-Fragments are the more efficient than their XQuery-counterpart.
