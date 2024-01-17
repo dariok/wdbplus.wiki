@@ -25,7 +25,7 @@ Headers can be adapted via html-fragments. On the project-level, the html-files 
 
 ## Adapting function pages
 Pages using the `function.html` template (such as `start.html`, `search.html` or `query.html`) will load a `projectFunction.css` and/or `projectFunction.js` file in the project’s `resources` collection if available. This can be used for anything that is common to all variants of function pages.
-For each page, the can also be more specific files, e.g. `projectSearch.css`/`projectSearch.js` etc.
+For each page, there can also be more specific files, e.g. `projectSearch.css`/`projectSearch.js` etc.
 For [[start.html]], there are additional options to create a start page.
 
 ## Complex extensions
