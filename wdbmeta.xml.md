@@ -36,3 +36,25 @@ The files main element in `projectMD` in the namespace `https://github.com/dario
 |struct/import|1|Import another wdbmeta, ussually of the parent, to generate several levels of a TOC.|
 |struct/struct|+|Additional levels to the TOC.|
 |struct/view|+|One TOC entry; needs `@file` to point to a `file` and a `@label`.|
+
+
+
+## Generic starting pages
+The data inside `<titleData>` is used to create a generic starting page that is designed to help kickstart a project.
+Inside `<main>`-element the structure is as follows:
+```html
+<main>
+    <div class="start">
+            <h1>{<title type="main">}</h1>
+            <h2>{<title type="sub">}</h2>
+            <div>
+                <p class="cite">Diese Edition zitieren: <a href="../v/{<projectID>}">https://tueditions.ulb.tu-darmstadt.de/v/{<projectID>}</a></p>
+            </div>
+            <div>
+                <p class="legalInfo"><span style="display: block;">Lizenzinformationen:</span><span style="display: block;">: <a href=""> {metaData/legal/licence@content}</a></span></p>
+            </div>
+        </div>
+  </main>
+  ```
+
+These elements can be styled inside the [{$pathToEd}/resources/projectStart.css](https://github.com/dariok/wdbplus/wiki/start.html#:~:text=js%20are%20loaded%2C-,projectStart.css,-and%20projectStart.js)
