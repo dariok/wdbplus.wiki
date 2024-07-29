@@ -19,6 +19,8 @@ The files main element in `projectMD` in the namespace `https://github.com/dario
 |titleData/place|* |A place relevant for the original texts, e.g. place of creation.|
 |titleData/language|* |An ISO 639-code for the languages (and scripts) used in the texts.|
 |titleData/type|1|A short documentation of the type(s) of text contained in the project.|
+|titleData/coverImage|1| Contains one or more `<image>`-elements for the generic starting page.|
+|titleData/coverImages/image | *| A link to cover-images that are displayed on the generic starting page. |
 |metaData|1|Groups together the meta data for the project|
 |metaData/contentGroup|1|Groups the types of content the project has|
 |metaData/contentGroup/content|+|A description of one type of content. `@xml:id` is mandatory.|
