@@ -25,7 +25,8 @@ The default setup install the app into the collection `/db/apps/edoc` of eXist. 
 * `include` contains recent versions of related projects, namely the schema for [[wdbmeta.xml|main-files#wdbmeta]] and a collection of XSL/XQuery functions to deal with strings (extending the normal XPath string functions).
 * `modules` is where the main global scripts go.
 * `resources` contains global resources such as default XSLTs, global CSS and JavaScript.
-* `rest` contains scripts for the RESTful interface. While it is possible for users to change these scripts, it is recommended to instead add scripts instead of changing existing ones.
+* `rest` contains scripts for the RESTful interface. While it is possible for users to change these scripts, it is recommended to instead add scripts instead of changing existing ones. **IMPORTANT**: This will be replaced by rest2 in a future release
+* `rest2` contains the new definitions for the REST-interface. *will be elaborated with the next release.*
 * `schema` contains schema files for global files other than `wdbmeta.xml` (currently, this is only `config.xml`).
 * `templates` contains the rump HTML files used for the templating system. While it is possible to change these files, most changes can better be done by using [[project specific layout and functions|project-specifics]]. The standard files here may be overwritten by an update.
 * `annotation` and `doc` are not in use yet but are to be considered 'reserved' as they will be used for internal functions in upcoming releases.
