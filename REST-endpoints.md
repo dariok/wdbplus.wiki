@@ -1,4 +1,5 @@
 **This is a documentation of what’s to come! The endpoints as described here are currently under development and may not yet be available or may still contain bugs!**
+*These endpoints will be deprecated in a future release.*
 
 The base URL for these endpoints is `{$server}/restxq/edoc/`.
 
