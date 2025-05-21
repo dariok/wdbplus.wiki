@@ -16,6 +16,7 @@ It is possible to overwrite the default behaviour in several ways:
   `startHeader.html`, `startLeft.html`, and/or `startRight.html` respectively; if used, each file should contain the
   contents to be displayed in a single `html:div`.
 - Use [[Project-specifics]] by implementing `wdbPF:getStartHeader()`, `wdbPF:getStartLeft()`, and/or `wdbPF:getStart()`. Instead of using these functions you can also create html-files in `{$wdb:data}/resources/`: `startHeader.html` for the header and `startLeft.html`and `startRight.html`. The HTML-Fragments are the more efficient than their XQuery-counterpart.
+- Generic Data from wdbmeta: A rudimentary starting page can be generated from the metadata in the wdbmeta. These are inside the `<titleData>`-element.
 
 The preferred mechanism is to write a global extension to `start.xsl` as this maintains consistency across all projects
   and requires the meta data in `wdbmeta.xml` to be up-to-date.
