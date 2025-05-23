@@ -37,7 +37,7 @@ Should you really require a change in one of these subcollections, consider open
 ## new structure for `data`
 *to be implemented*
 
-subcollections can be added to clean up the data-collection
+subcollections can be added to help with a cleaner `data`
 
 ## new project structure
 *to be implemented*
