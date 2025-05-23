@@ -5,23 +5,24 @@ With the implementation of `pages`, users can create project-websites directly i
 
 The **new collection structure** will look like this
 
-pa000xxx               → Projekt-Collection in eXist
-│     ├─ edition             → edited texts (can have sub-collections)
-│     ├─ index               → index files
-│     ├─ pages               → project website
-│     │  ├─ texts            → TEI texts for website
-│     │  ├─ project.xqm
-│     │  └─ wdbmeta.xml
-│     ├─ resources
-│     │  ├─ blobs            → BLOBs 
-│     │  ├─ css              → project specific css
-│     │  ├─ html             → project specific Templating-HTML 
-│     │  ├─ js               → project specific JavaScript
-│     │  ├─ xq               → project specific Xquery
-│     │  └─ xsl              → project specific XSLT
-│     ├─ schema              → project specific Schema-files
-│     ├─ project.xqm
-│     └─ wdbmeta.xml
+│- pa000xxx → Projekt-Collection in eXist  
+  - edition → edited texts (can be subcollection)  
+    - (paxxxxxx) → optional sub-col.  
+  - index → index files  
+  - pages → project website  
+    - texts → TEI texts for website  
+    - project.xqm  
+    - wdbmeta.xml  
+  - resources  
+    - blobs → BLOBs  
+    - css → project specific css  
+    - html → project specific Templating-HTML  
+    - js → project specific JavaScript  
+    - xq → project specific Xquery  
+    - xsl → project specific XSLT  
+  - schema → project specific Schema-files  
+  - project.xqm  
+  - wdbmeta.xml  
 
 Within the subcollection `pages`, the same mechanisms that can be used to create a edition-project can be used to create a project-website. The website-texts have to be valid TEI. 
 

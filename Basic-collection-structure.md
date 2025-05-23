@@ -43,24 +43,25 @@ subcollections can be added to help with a cleaner `data`
 *to be implemented*
 with a future release the project structure will look like this:
 
-│  └─ pa000xxx               → Projekt-Collection in eXist
-│     ├─ edition             → edited texts (can be subcollection)
-│     │  └─ (paxxxxxx)       → optional sub-col.
-│     ├─ index               → index files
-│     ├─ pages               → project website
-│     │  ├─ texts            → TEI texts for website
-│     │  ├─ project.xqm
-│     │  └─ wdbmeta.xml
-│     ├─ resources
-│     │  ├─ blobs            → BLOBs 
-│     │  ├─ css              → project specific css
-│     │  ├─ html             → project specific Templating-HTML 
-│     │  ├─ js               → project specific JavaScript
-│     │  ├─ xq               → project specific Xquery
-│     │  └─ xsl              → project specific XSLT
-│     ├─ schema              → project specific Schema-files
-│     ├─ project.xqm
-│     └─ wdbmeta.xml
+│- pa000xxx → Projekt-Collection in eXist  
+  - edition → edited texts (can be subcollection)  
+    - (paxxxxxx) → optional sub-col.  
+  - index → index files  
+  - pages → project website  
+    - texts → TEI texts for website  
+    - project.xqm  
+    - wdbmeta.xml  
+  - resources  
+    - blobs → BLOBs  
+    - css → project specific css  
+    - html → project specific Templating-HTML  
+    - js → project specific JavaScript  
+    - xq → project specific Xquery  
+    - xsl → project specific XSLT  
+  - schema → project specific Schema-files  
+  - project.xqm  
+  - wdbmeta.xml  
+
 
 
 The new mechanism behind `pages` enables users to build a project-website within wdbplus. The mechanism is the same as for regular sub-collections. pages-specific css,js, html, etc. will be in `{project-root}/resources` alongside the files for the edition. *new main feature*: sub-collections can have a project.xqm
