@@ -34,6 +34,37 @@ The default setup install the app into the collection `/db/apps/edoc` of eXist. 
 Except for `global`, there are no user servicable parts in these collections. All changes may be overwritten by an update or upgrade. Instead, use the [[configuration options|global-configuration]] and [[project specific layout and functions|project-specifics]] to adapt functions and layout to your needs.
 Should you really require a change in one of these subcollections, consider opening an issue instead so this can be changed to an option that can be set on a project or instance level.
 
+## new structure for `data`
+*to be implemented*
+
+subcollections can be added to clean up the data-collection
+
+## new project structure
+*to be implemented*
+with a future release the project structure will look like this:
+
+│  └─ pa000xxx               → Projekt-Collection in eXist
+│     ├─ edition             → edited texts (can be subcollection)
+│     │  └─ (paxxxxxx)       → optional sub-col.
+│     ├─ index               → index files
+│     ├─ pages               → project website
+│     │  ├─ texts            → TEI texts for website
+│     │  ├─ project.xqm
+│     │  └─ wdbmeta.xml
+│     ├─ resources
+│     │  ├─ blobs            → BLOBs 
+│     │  ├─ css              → project specific css
+│     │  ├─ html             → project specific Templating-HTML 
+│     │  ├─ js               → project specific JavaScript
+│     │  ├─ xq               → project specific Xquery
+│     │  └─ xsl              → project specific XSLT
+│     ├─ schema              → project specific Schema-files
+│     ├─ project.xqm
+│     └─ wdbmeta.xml
+
+
+The new mechanism behind `pages` enables users to build a project-website within wdbplus. The mechanism is the same as for regular sub-collections. pages-specific css,js, html, etc. will be in `{project-root}/resources` alongside the files for the edition. *new main feature*: sub-collections can have a project.xqm
+
 ## Non-default structures
 
 ### projects as subcollections of `edoc`
